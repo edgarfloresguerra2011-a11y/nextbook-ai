@@ -10,7 +10,10 @@ interface GenerateOptions {
 }
 
 async function generateWithDeepseek(opts: GenerateOptions): Promise<string> {
-  const apiKey = 'sk-c397a2e7daf544f68a36e18a2169e273';
+  const apiKey = process.env.DEEPSEEK_API_KEY;
+  if (!apiKey || apiKey.includes('sk-')) {
+    // If it's the raw key or exists, use it. If it's missing, this will fail gracefully.
+  }
   const res = await fetch('https://api.deepseek.com/chat/completions', {
     method: 'POST',
     headers: {
