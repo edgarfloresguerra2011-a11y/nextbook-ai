@@ -23,26 +23,174 @@
   }
 }
 
-/* TipTap editor styles */
+/* A4 Page Formatting Rules for Printing */
+@media print {
+  @page {
+    size: A4;
+    margin: 0; /* Let the container handle padding */
+  }
+  body {
+    background: white !important;
+  }
+  .print-container {
+    width: 210mm !important;
+    padding: 20mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+  }
+}
+
+/* A4 Visual Simulator - Fixed 32px Hard Grid */
+.ProseMirror-container {
+  background-color: #cbd5e1;
+  padding: 40px 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+}
+
 .ProseMirror {
   outline: none;
-  min-height: 500px;
-  padding: 2rem;
+  width: 816px; /* A4 width at 96dpi */
+  background-color: #ffffff;
+  
+  /* 
+     MATH:
+     - 1 Page = 1120px white + 64px gap = 1184px total.
+     - We use a transparent gradient overlay for the gaps.
+  */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 1120px,
+    #cbd5e1 1120px,
+    #cbd5e1 1184px
+  );
+  background-attachment: local;
+  background-repeat: repeat-y;
+  
+  /* Strict Margins (96px = 3 lines) */
+  padding: 96px 80px !important;
+  
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  line-height: 32px !important;
+  font-size: 18px;
+  color: #1e293b;
+  min-height: 1184px;
+  
+  /* Force vertical rhythm */
+  display: block !important;
 }
-.ProseMirror p { margin-bottom: 1em; line-height: 1.75; }
-.ProseMirror h1 { font-size: 2em; font-weight: 700; margin: 1em 0 0.5em; }
-.ProseMirror h2 { font-size: 1.5em; font-weight: 600; margin: 1em 0 0.5em; color: #1e293b; }
-.ProseMirror h3 { font-size: 1.25em; font-weight: 600; margin: 0.75em 0 0.4em; }
-.ProseMirror ul, .ProseMirror ol { padding-left: 1.5em; margin-bottom: 1em; }
-.ProseMirror li { margin-bottom: 0.3em; }
-.ProseMirror strong { font-weight: 700; }
-.ProseMirror em { font-style: italic; }
+
+/* Force every block to be a multiple of 32px */
+.ProseMirror > * {
+  margin-top: 0;
+  margin-bottom: 32px !important;
+  min-height: 32px;
+  box-sizing: border-box;
+}
+
+/* Ensure headings fit the grid */
+.ProseMirror h1 { 
+  font-size: 44px; 
+  line-height: 64px !important; 
+  margin-top: 0 !important;
+  margin-bottom: 32px !important; 
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.ProseMirror h2 { 
+  font-size: 32px; 
+  line-height: 32px !important; 
+  margin-top: 64px !important; 
+  margin-bottom: 32px !important; 
+  font-weight: 700;
+  color: #0f172a;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ProseMirror h3 { 
+  font-size: 24px; 
+  line-height: 32px !important; 
+  margin-top: 32px !important; 
+  margin-bottom: 32px !important;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ProseMirror p {
+  margin-bottom: 32px !important;
+  text-align: justify;
+}
+
+/* List handling */
+.ProseMirror ul, .ProseMirror ol {
+  padding-left: 40px !important;
+  margin-bottom: 32px !important;
+}
+
+.ProseMirror li {
+  line-height: 32px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Prevent text cutting inside nodes */
+.ProseMirror p, .ProseMirror li, .ProseMirror h1, .ProseMirror h2, .ProseMirror h3 {
+  break-inside: avoid;
+}
+
+/* Table grid alignment */
+.ProseMirror table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 32px 0 !important;
+}
+
+.ProseMirror td, .ProseMirror th {
+  border: 1px solid #e2e8f0;
+  height: 32px;
+  line-height: 32px !important;
+  padding: 0 12px !important;
+}
+
 .ProseMirror blockquote {
-  border-left: 4px solid #b8860b;
-  padding-left: 1em;
-  color: #64748b;
-  margin: 1em 0;
+  border-left: 4px solid #e2e8f0;
+  padding-left: 28px !important;
+  margin: 32px 0 !important;
+  font-style: italic;
 }
+
+.ProseMirror table {
+  border-collapse: collapse;
+  margin: 32px 0 !important;
+  width: 100%;
+}
+
+.ProseMirror td, .ProseMirror th {
+  border: 1px solid #e2e8f0;
+  height: 32px;
+  line-height: 32px !important;
+  padding: 0 15px !important;
+}
+
+.ProseMirror img {
+  max-width: 100%;
+  border-radius: 8px;
+  display: block;
+  margin: 32px auto !important;
+}
+
+.ProseMirror blockquote {
+  border-left: 5px solid #cbd5e1;
+  padding-left: 27px;
+  margin: 32px 0 !important;
+  font-style: italic;
+  color: #64748b;
+  line-height: 32px !important;
+}
+
 .ProseMirror img {
   max-width: 100%;
   border-radius: 8px;
@@ -62,3 +210,16 @@
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Print Styles */
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+  body {
+    background-color: white !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

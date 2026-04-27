@@ -1,12 +1,37 @@
 // AI provider with Ollama-first, Anthropic fallback, offline prompt mode
 
-export type AIModel = 'ollama' | 'anthropic' | 'free-web' | 'offline'
+export type AIModel = 'deepseek' | 'ollama' | 'anthropic' | 'free-web' | 'offline'
 
 interface GenerateOptions {
   prompt: string
   systemPrompt?: string
   maxTokens?: number
   temperature?: number
+}
+
+async function generateWithDeepseek(opts: GenerateOptions): Promise<string> {
+  const apiKey = 'sk-c397a2e7daf544f68a36e18a2169e273';
+  const res = await fetch('https://api.deepseek.com/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model: 'deepseek-chat',
+      messages: [
+        { role: 'system', content: opts.systemPrompt || 'You are a professional ebook writer.' },
+        { role: 'user', content: opts.prompt }
+      ],
+      max_tokens: opts.maxTokens ?? 4096,
+      temperature: opts.temperature ?? 0.7,
+    }),
+    signal: AbortSignal.timeout(60000)
+  });
+
+  if (!res.ok) throw new Error(`DeepSeek error: ${res.status} ${await res.text()}`);
+  const data = await res.json();
+  return data.choices[0].message.content;
 }
 
 async function generateWithFreeWeb(opts: GenerateOptions): Promise<string> {
@@ -21,11 +46,25 @@ async function generateWithFreeWeb(opts: GenerateOptions): Promise<string> {
       ],
       model: 'openai', // Free tier on Pollinations
       seed: Math.floor(Math.random() * 1000)
-    })
+    }),
+    signal: AbortSignal.timeout(60000) // 60 segundos de timeout para evitar que se cuelgue
   })
 
   if (!res.ok) throw new Error(`Free Web AI error: ${res.status}`)
-  return await res.text()
+  const rawText = await res.text()
+  try {
+    // Pollinations sometimes returns JSON if you POST JSON to it
+    const parsed = JSON.parse(rawText)
+    if (parsed && typeof parsed === 'object') {
+      if (parsed.content) return parsed.content;
+      if (parsed.choices && parsed.choices[0]?.message?.content) {
+        return parsed.choices[0].message.content;
+      }
+    }
+  } catch (e) {
+    // If it's not JSON, it might just be the raw text string
+  }
+  return rawText
 }
 
 async function generateWithOllama(opts: GenerateOptions): Promise<string> {
@@ -83,7 +122,15 @@ export async function generateText(opts: GenerateOptions): Promise<{
   text: string
   provider: AIModel
 }> {
-  // 1. Try Free Web AI first (connected, no keys)
+  // 1. Try DeepSeek first (Fastest and highest quality text engine)
+  try {
+    const text = await generateWithDeepseek(opts)
+    if (text) return { text, provider: 'deepseek' }
+  } catch (e) {
+    console.warn('[AI] DeepSeek failed:', e)
+  }
+
+  // 2. Try Free Web AI fallback
   try {
     const text = await generateWithFreeWeb(opts)
     if (text) return { text, provider: 'free-web' }

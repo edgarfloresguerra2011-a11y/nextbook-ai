@@ -6,7 +6,7 @@ import { Toaster } from 'sonner'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Nextbook AI — Professional Ebook Creator',
+  title: 'EbookFlow AI Pro — Professional Ebook Studio',
   description: 'Create, edit and export professional ebooks with AI assistance',
 }
 

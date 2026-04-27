@@ -11,7 +11,7 @@ import { MarketPanel } from "@/components/book/MarketPanel"
 import { AutopilotPanel } from "@/components/book/AutopilotPanel"
 import { formatDate, readingTime } from "@/lib/utils"
 
-type Tab = "library" | "market" | "autopilot"
+type Tab = "library" | "market" | "autopilot" | "tools"
 
 interface Book {
   id: string; title: string; author: string; genre: string; status: string
@@ -84,6 +84,7 @@ export default function HomePage() {
     { id: "library",   label: "My Library",  icon: BookOpen },
     { id: "market",    label: "Market",       icon: TrendingUp },
     { id: "autopilot", label: "Autopilot",    icon: Bot },
+    { id: "tools",     label: "Pro Tools",    icon: Zap },
   ]
 
   return (
@@ -96,7 +97,7 @@ export default function HomePage() {
               <BookOpen className="w-5 h-5 text-slate-900" />
             </div>
             <div>
-              <h1 className="text-white font-bold text-lg leading-none">Nextbook AI</h1>
+              <h1 className="text-white font-bold text-lg leading-none">EbookFlow AI Pro</h1>
               <p className="text-slate-400 text-xs">Professional Ebook Studio</p>
             </div>
           </div>
@@ -222,6 +223,54 @@ export default function HomePage() {
           <div className="max-w-xl mx-auto">
             <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6">
               <AutopilotPanel selectedNiche={selectedNiche} />
+            </div>
+          </div>
+        )}
+
+        {/* TOOLS HUB TAB */}
+        {tab === "tools" && (
+          <div>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold text-white mb-2">Creator Hub</h2>
+              <p className="text-slate-400">Professional tools to expand your digital empire.</p>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {/* Tool 1: YouTube Transcriber */}
+              <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-colors group cursor-pointer">
+                <div className="w-12 h-12 bg-rose-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <FileText className="w-6 h-6 text-rose-500" />
+                </div>
+                <h3 className="text-white font-bold text-lg mb-2">YouTube Transcriber</h3>
+                <p className="text-slate-400 text-sm mb-4">Paste a YouTube URL to automatically transcribe and convert video content into perfectly formatted book chapters.</p>
+                <div className="inline-flex items-center gap-1.5 text-rose-400 text-sm font-semibold">
+                  Open Tool &rarr;
+                </div>
+              </div>
+
+              {/* Tool 2: Audiobooks */}
+              <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-colors group cursor-pointer">
+                <div className="w-12 h-12 bg-purple-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Bot className="w-6 h-6 text-purple-400" />
+                </div>
+                <h3 className="text-white font-bold text-lg mb-2">Audiobook Studio</h3>
+                <p className="text-slate-400 text-sm mb-4">Convert your written ebooks into high-quality, human-sounding audiobooks ready for Audible, Spotify, or YouTube.</p>
+                <div className="inline-flex items-center gap-1.5 text-purple-400 text-sm font-semibold">
+                  Open Tool &rarr;
+                </div>
+              </div>
+
+              {/* Tool 3: KDP Publisher (Coloring Books) */}
+              <div className="bg-slate-800 border border-slate-700 rounded-2xl p-6 hover:border-amber-500/50 transition-colors group cursor-pointer">
+                <div className="w-12 h-12 bg-emerald-500/10 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <BookOpen className="w-6 h-6 text-emerald-400" />
+                </div>
+                <h3 className="text-white font-bold text-lg mb-2">KDP Coloring Books</h3>
+                <p className="text-slate-400 text-sm mb-4">Generate 100% unique, commercial-grade coloring books and activity books optimized for Amazon KDP.</p>
+                <div className="inline-flex items-center gap-1.5 text-emerald-400 text-sm font-semibold">
+                  Open Tool &rarr;
+                </div>
+              </div>
             </div>
           </div>
         )}

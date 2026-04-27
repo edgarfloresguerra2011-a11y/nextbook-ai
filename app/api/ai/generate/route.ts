@@ -61,6 +61,16 @@ Requirements: 800-1200 words, HTML formatted, include practical examples, end wi
       return NextResponse.json({ prompt: ip, provider: 'offline' })
     }
 
+    if (type === 'inline') {
+      const { text, provider } = await generateText({
+        systemPrompt: `You are an expert editor. Rewrite or expand the user's text to be more professional, engaging, and suitable for a high-quality ebook. Format as clean HTML if needed, but keep it concise if the input is short. Language: ${language === 'es' ? 'Spanish' : 'English'}.`,
+        prompt: `Rewrite/Expand this text:\n\n"${prompt}"`,
+        maxTokens: 1024,
+        temperature: 0.7,
+      })
+      return NextResponse.json({ text, provider })
+    }
+
     if (type === 'full_book') {
       const { text: outlineText, provider } = await generateText({
         systemPrompt,
